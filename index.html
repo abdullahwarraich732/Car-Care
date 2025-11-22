@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 DriveClean - Car Service & Detailing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')"><i class="bi bi-car-wash"></i> **DriveClean Workshop**</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="renderServices(); showSection('services')">Services</a></li>
+                    <li class="nav-item" id="nav-login"><a class="nav-link" href="#" onclick="showSection('login')">Login / Register</a></li>
+                    <li class="nav-item d-none" id="nav-dashboard"><a class="nav-link" href="#" onclick="renderUserDashboard(); showSection('user-dashboard')">Dashboard</a></li>
+                    <li class="nav-item d-none" id="nav-logout"><a class="nav-link text-danger" href="#" onclick="logoutUser()">Logout <i class="bi bi-box-arrow-right"></i></a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-sm btn-outline-info ms-2" href="admin.html">Admin Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-5">
+        
+        <section id="home" class="page-section">
+            <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+                <div class="container-fluid py-5">
+                    <h1 class="display-5 fw-bold">Premium Car Detailing & Service</h1>
+                    <p class="col-md-8 fs-4">We use state-of-the-art equipment and specialized techniques to keep your car looking and performing its best. Book your service today!</p>
+                    <button class="btn btn-primary btn-lg" type="button" onclick="renderServices(); showSection('services')"><i class="bi bi-list-check"></i> View Services</button>
+                    <button class="btn btn-success btn-lg" type="button" onclick="showSection('booking')"><i class="bi bi-calendar-check"></i> Book Now</button>
+                </div>
+            </div>
+            
+        </section>
+
+        <section id="login" class="page-section d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0"><i class="bi bi-person-circle"></i> Customer Login / Register</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs mb-3" id="loginRegisterTab" role="tablist">
+                                <li class="nav-item" role="presentation"><button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-content" type="button" role="tab">Login</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-content" type="button" role="tab">Register</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="login-content" role="tabpanel">
+                                    <form id="login-form">
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email address</label>
+                                            <input type="email" class="form-control" id="loginEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="loginPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="loginPassword" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                                        <div id="login-message" class="mt-3 text-center text-danger"></div>
+                                    </form>
+                                </div>
+                                <div class="tab-pane fade" id="register-content" role="tabpanel">
+                                    <form id="register-form">
+                                        <div class="mb-3">
+                                            <label for="regName" class="form-label">Full Name</label>
+                                            <input type="text" class="form-control" id="regName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="regEmail" class="form-label">Email address</label>
+                                            <input type="email" class="form-control" id="regEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="regPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="regPassword" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100">Register</button>
+                                        <div id="register-message" class="mt-3 text-center text-success"></div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="page-section d-none">
+            <h2 class="text-center mb-4"><i class="bi bi-tags"></i> Our Service Packages</h2>
+            <div id="service-list-container">
+                </div>
+        </section>
+
+        <section id="booking" class="page-section d-none">
+            <h2 class="text-center mb-4"><i class="bi bi-calendar-check"></i> Book Your Service</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white">Car & Service Details</div>
+                        <div class="card-body">
+                            <form id="booking-form">
+                                
+                                <h5 class="mb-3 text-primary"><i class="bi bi-geo-alt"></i> Vehicle Information</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4"><input type="text" class="form-control" id="carMake" placeholder="Car Make (e.g., Honda)" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="carModel" placeholder="Car Model (e.g., Civic)" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="carReg" placeholder="Registration Number" required></div>
+                                    <div class="col-md-4"><input type="text" class="form-control" id="carColor" placeholder="Color" required></div>
+                                    <div class="col-md-4"><input type="number" class="form-control" id="carYear" placeholder="Year (e.g., 2020)" required min="1990" max="2025"></div>
+                                </div>
+
+                                <h5 class="mb-3 text-primary"><i class="bi bi-tools"></i> Service Selection</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label for="serviceCategory" class="form-label">Service Category</label>
+                                        <!-- app.js now handles the category change event listener -->
+                                        <select class="form-select" id="serviceCategory" required onchange="populateServices(this.value)"> 
+                                            <option value="">Select Category</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="serviceId" class="form-label">Specific Service</label>
+                                        <select class="form-select" id="serviceId" required onchange="updateBookingSummary()">
+                                            <option value="">Select Service</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <h5 class="mb-3 text-primary"><i class="bi bi-clock"></i> Date & Time</h5>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <label for="bookingDate" class="form-label">Booking Date</label>
+        <input type="date" class="form-control" id="bookingDate" required 
+               min="<%= new Date().toISOString().split('T')[0] %>" 
+               onchange="renderAvailableTimeSlots(this.value); updateBookingSummary();">
+    </div>
+    <div class="col-md-6">
+        <label for="bookingTime" class="form-label">Available Time Slot</label>
+        <select class="form-select" id="bookingTime" required onchange="updateBookingSummary()">
+            <option value="">Select a Date First</option>
+        </select>
+    </div>
+</div>
+
+                                <h5 class="mb-3 text-primary"><i class="bi bi-plus-circle"></i> Service Add-Ons</h5>
+                                <div id="add-ons-container" class="mb-4">
+                                    </div>
+                                
+                                <button type="submit" class="btn btn-success btn-lg w-100"><i class="bi bi-check-circle"></i> Confirm Booking</button>
+                                <div id="booking-message" class="mt-3 text-center text-success"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card shadow sticky-top" style="top: 15px;">
+                        <div class="card-header bg-secondary text-white"><i class="bi bi-file-text"></i> Booking Summary</div>
+                        <div class="card-body">
+                            <h5 class="card-title" id="summary-service-name">No Service Selected</h5>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Base Price: <span class="fw-bold" id="summary-base-price">$0.00</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Add-ons Total: <span class="fw-bold" id="summary-addons-price">$0.00</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center bg-light">
+                                    **Total Price:** <span class="fw-bold fs-5 text-success" id="summary-total-price">$0.00</span>
+                                </li>
+                            </ul>
+                            <div class="alert alert-info py-2">
+                                <i class="bi bi-clock"></i> Estimated Time: <span id="summary-total-time">0 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- START: UPDATED USER DASHBOARD STRUCTURE -->
+        <section id="user-dashboard" class="page-section d-none">
+            <h2 class="text-center mb-4 text-primary"><i class="bi bi-person-gear"></i> Your Account Dashboard</h2>
+            <div id="user-dashboard-content">
+                <ul class="nav nav-tabs mb-3" id="dashboardTabs" role="tablist">
+                    <li class="nav-item" role="presentation"><button class="nav-link active" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary-content" type="button" role="tab" onclick="renderSummary()">Summary</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="bookings-tab" data-bs-toggle="tab" data-bs-target="#bookings-content" type="button" role="tab" onclick="renderBookingsContent()">My Bookings</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="vehicles-tab" data-bs-toggle="tab" data-bs-target="#vehicles-content" type="button" role="tab" onclick="renderVehicleContent()">My Vehicles</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-content" type="button" role="tab" onclick="renderProfileContent()">Profile Info</button></li>
+                </ul>
+
+                <div class="tab-content" id="dashboardTabContent">
+                    
+                    <!-- Summary Content -->
+                    <div class="tab-pane fade show active" id="summary-content" role="tabpanel">
+                        <div class="row g-4 mb-4" id="dashboard-summary-cards">
+                            <div class="col-md-4"><div class="card text-white bg-info shadow-sm"><div class="card-body"><h5 class="card-title">Upcoming Bookings</h5><p class="card-text fs-3" id="summary-upcoming-count">0</p></div></div></div>
+                            <div class="col-md-4"><div class="card text-white bg-success shadow-sm"><div class="card-body"><h5 class="card-title">Completed Services</h5><p class="card-text fs-3" id="summary-completed-count">0</p></div></div></div>
+                            <div class="col-md-4"><div class="card text-white bg-warning shadow-sm"><div class="card-body"><h5 class="card-title">Last Service Cost</h5><p class="card-text fs-3" id="summary-last-cost">$0.00</p></div></div></div>
+                        </div>
+                        <h4 class="mt-4">Last 3 Bookings</h4>
+                        <div id="last-bookings-list"></div>
+                    </div>
+                    
+                    <!-- Bookings Content -->
+                    <div class="tab-pane fade" id="bookings-content" role="tabpanel">
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#upcomings" type="button">Upcoming</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#pasts" type="button">Past</button></li>
+                        </ul>
+                        <div class="tab-content">
+                            <!-- NOTE: The content for these divs is populated by user_dashboard.js -->
+                            <div class="tab-pane fade show active" id="upcomings" role="tabpanel"><div id="upcoming-bookings-list"></div></div>
+                            <div class="tab-pane fade" id="pasts" role="tabpanel"><div id="past-bookings-list"></div></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Vehicles Content -->
+                    <div class="tab-pane fade" id="vehicles-content" role="tabpanel">
+                        <h4 class="mb-3">Your Registered Vehicles</h4>
+                        <div id="user-vehicles-list" class="row g-4">
+                            <div class="col-12"><p class="text-muted">Loading vehicle data...</p></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Content -->
+                    <div class="tab-pane fade" id="profile-content" role="tabpanel">
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">Edit Your Information</div>
+                            <div class="card-body">
+                                <form id="profile-edit-form">
+                                    <div class="mb-3">
+                                        <label for="profileName" class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="profileName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profileEmail" class="form-label">Email Address (Read-Only)</label>
+                                        <input type="email" class="form-control" id="profileEmail" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profilePhone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="profilePhone">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profilePassword" class="form-label">Change Password</label>
+                                        <input type="password" class="form-control" id="profilePassword" placeholder="Leave blank to keep current password">
+                                    </div>
+                                    <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Save Changes</button>
+                                    <div id="profile-message" class="mt-3"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- END: UPDATED USER DASHBOARD STRUCTURE -->
+
+        <div class="modal fade" id="bookingDetailModal" tabindex="-1" aria-labelledby="bookingDetailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title" id="bookingDetailModalLabel"><i class="bi bi-info-circle"></i> Booking Details & Status</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modal-booking-details"></div>
+                        <hr>
+                        <h6 class="text-primary"><i class="bi bi-activity"></i> Real-time Progress</h6>
+                        <div id="modal-booking-progress">
+                            </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary d-none" id="modal-download-invoice" onclick="generateInvoicePdf(this.dataset.bookingId)"><i class="bi bi-file-pdf"></i> Download Invoice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-primary text-white">
+                <i class="bi bi-bell-fill me-2"></i>
+                <strong class="me-auto">Notification</strong>
+                <small>now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toast-body-content">
+                </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+    <script src="user_dashboard.js"></script>
+</body>
+</html>

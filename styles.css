@@ -1,0 +1,68 @@
+/* styles.css */
+
+/* General Professional Styling */
+body {
+    background-color: #f8f9fa; /* Light background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.page-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Admin Sidebar Styling */
+#wrapper {
+    overflow-x: hidden;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 0;
+    margin-left: -15rem;
+    transition: margin .25s ease-out;
+    z-index: 1000;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#sidebar-wrapper .list-group {
+    width: 15rem;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+        width: 15rem;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -15rem;
+    }
+}
+
+/* Custom Card/Table styling for a professional look */
+.card-header {
+    font-weight: bold;
+    border-bottom: 3px solid var(--bs-primary);
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e9ecef;
+}

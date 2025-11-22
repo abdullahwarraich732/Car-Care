@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ Admin Dashboard - DriveClean</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading text-white p-3"><i class="bi bi-speedometer2"></i> **Admin Panel**</div>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white active" onclick="showAdminSection('admin-dashboard')"><i class="bi bi-house-door"></i> Dashboard</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="renderAdminBookings(); showAdminSection('admin-bookings')"><i class="bi bi-calendar-check"></i> Booking Management</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="renderServicesManagement(); showAdminSection('admin-services')"><i class="bi bi-tools"></i> Services & Add-ons</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="renderStaffManagement(); showAdminSection('admin-staff')"><i class="bi bi-people"></i> Staff Management</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white" onclick="renderReports(); showAdminSection('admin-reports')"><i class="bi bi-bar-chart"></i> Reports & Export</a>
+                <a href="index.html" class="list-group-item list-group-item-action bg-dark text-danger"><i class="bi bi-box-arrow-left"></i> Exit to Customer Site</a>
+            </div>
+        </div>
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+                <div class="container-fluid">
+                    <button class="btn btn-outline-primary" id="sidebarToggle"><i class="bi bi-list"></i> Toggle Menu</button>
+                    <a class="navbar-brand ms-auto" href="#">Welcome, Admin!</a>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+
+                <div id="admin-login-section">
+                    <div class="row justify-content-center">
+                        <div class="col-md-5">
+                            <div class="card shadow-lg mt-5">
+                                <div class="card-header bg-primary text-white text-center">
+                                    <h4 class="mb-0"><i class="bi bi-lock"></i> Admin Login</h4>
+                                </div>
+                                <div class="card-body">
+                                    <form id="admin-login-form">
+                                        <div class="mb-3">
+                                            <label for="adminEmail" class="form-label">Admin Email</label>
+                                            <input type="email" class="form-control" id="adminEmail" value="admin@driveclean.com" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="adminPassword" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="adminPassword" value="password123" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                                        <div id="admin-login-message" class="mt-3 text-center text-danger"></div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="admin-content-sections" class="d-none">
+                
+                    <section id="admin-dashboard" class="admin-section">
+                        <h2 class="mb-4 text-primary"><i class="bi bi-speedometer2"></i> Dashboard Overview</h2>
+                        <div class="row g-4 mb-4">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card text-white bg-success shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 class="card-title">Today's Bookings</h5>
+                                                <p class="card-text fs-3" id="dash-today-bookings">0</p>
+                                            </div>
+                                            <i class="bi bi-calendar-event display-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card text-white bg-info shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 class="card-title">Pending Bookings</h5>
+                                                <p class="card-text fs-3" id="dash-pending-bookings">0</p>
+                                            </div>
+                                            <i class="bi bi-hourglass-split display-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card text-white bg-warning shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 class="card-title">Total Revenue (Month)</h5>
+                                                <p class="card-text fs-3" id="dash-monthly-revenue">$0</p>
+                                            </div>
+                                            <i class="bi bi-currency-dollar display-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="card text-white bg-danger shadow-sm">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 class="card-title">Most Booked Service</h5>
+                                                <p class="card-text fs-6" id="dash-most-booked">N/A</p>
+                                            </div>
+                                            <i class="bi bi-tools display-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card shadow">
+                                    <div class="card-header"><i class="bi bi-graph-up"></i> Daily Booking Trend</div>
+                                    <div class="card-body"><canvas id="dailyBookingsChart"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card shadow">
+                                    <div class="card-header"><i class="bi bi-pie-chart"></i> Top 5 Services</div>
+                                    <div class="card-body"><canvas id="topServicesChart"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="admin-bookings" class="admin-section d-none">
+                        <h2 class="mb-4 text-primary"><i class="bi bi-calendar-check"></i> Booking Management</h2>
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">All Bookings</div>
+                            <div class="card-body">
+                                <div class="row mb-3 g-3">
+                                    <div class="col-md-4">
+                                        <input type="date" class="form-control" id="booking-filter-date" onchange="renderAdminBookings()">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="booking-filter-status" onchange="renderAdminBookings()">
+                                            <option value="">Filter by Status</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Accepted">Accepted</option>
+                                            <option value="In Process">In Process</option>
+                                            <option value="Completed">Completed</option>
+                                            <option value="Ready for Pickup">Ready for Pickup</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-secondary w-100" onclick="document.getElementById('booking-filter-date').value=''; document.getElementById('booking-filter-status').value=''; renderAdminBookings();"><i class="bi bi-x-circle"></i> Clear Filters</button>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Customer</th>
+                                                <th>Car</th>
+                                                <th>Service</th>
+                                                <th>Date/Time</th>
+                                                <th>Price</th>
+                                                <th>Status</th>
+                                                <th>Staff</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bookings-table-body">
+                                            </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="admin-services" class="admin-section d-none">
+                        <h2 class="mb-4 text-primary"><i class="bi bi-tools"></i> Services & Add-ons Management</h2>
+                        <ul class="nav nav-tabs mb-3" role="tablist">
+                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-categories">Categories</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-services">Services</button></li>
+                            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-addons">Add-ons</button></li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="tab-categories">
+                                <div class="card shadow">
+                                    <div class="card-header">Service Categories</div>
+                                    <div class="card-body" id="categories-management-body">
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-services">
+                                <div class="card shadow">
+                                    <div class="card-header">All Services</div>
+                                    <div class="card-body" id="services-management-body">
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-addons">
+                                <div class="card shadow">
+                                    <div class="card-header">Service Add-Ons</div>
+                                    <div class="card-body" id="addons-management-body">
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="admin-staff" class="admin-section d-none">
+                        <h2 class="mb-4 text-primary"><i class="bi bi-people"></i> Staff Management</h2>
+                        <div class="card shadow">
+                            <div class="card-header">Workshop Staff</div>
+                            <div class="card-body" id="staff-management-body">
+                                </div>
+                        </div>
+                    </section>
+
+                    <section id="admin-reports" class="admin-section d-none">
+                        <h2 class="mb-4 text-primary"><i class="bi bi-bar-chart"></i> Reports & Export</h2>
+                        <div class="card shadow">
+                            <div class="card-header">Booking and Revenue Reports</div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-3"><input type="date" id="report-start-date" class="form-control"></div>
+                                    <div class="col-md-3"><input type="date" id="report-end-date" class="form-control"></div>
+                                    <div class="col-md-2"><button class="btn btn-primary w-100" onclick="renderReports()">Generate</button></div>
+                                    <div class="col-md-2"><button class="btn btn-danger w-100" onclick="exportReport('pdf')"><i class="bi bi-file-pdf"></i> Export PDF</button></div>
+                                    <div class="col-md-2"><button class="btn btn-success w-100" onclick="exportReport('csv')"><i class="bi bi-file-excel"></i> Export CSV</button></div>
+                                </div>
+                                
+                                <h5 class="mt-4">Summary Table</h5>
+                                <div class="table-responsive mb-4">
+                                    <table class="table table-bordered" id="reports-table">
+                                        <thead>
+                                            <tr><th>Date</th><th>Bookings Count</th><th>Total Revenue</th></tr>
+                                        </thead>
+                                        <tbody id="reports-table-body">
+                                            </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header bg-warning text-dark">
+                                    <h5 class="modal-title" id="statusModalLabel">Update Booking Status</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Booking ID: <span id="modal-status-booking-id" class="fw-bold"></span></p>
+                                    <label for="newStatus" class="form-label">Select New Status</label>
+                                    <select class="form-select" id="newStatus">
+                                        <option value="Pending">Pending</option>
+                                        <option value="Accepted">Accepted</option>
+                                        <option value="Car Received">Car Received</option>
+                                        <option value="Detailing in Process">Detailing in Process</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Ready for Pickup">Ready for Pickup</option>
+                                    </select>
+                                    <div class="mt-3">
+                                        <label for="paymentMethod" class="form-label">Payment Method (for Completed)</label>
+                                        <select class="form-select" id="paymentMethod">
+                                            <option value="Cash">Cash</option>
+                                            <option value="Card">Card</option>
+                                            <option value="Online">Online</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-warning" onclick="updateBookingStatus()">Save Changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="modal fade" id="staffModal" tabindex="-1" aria-labelledby="staffModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header bg-info text-white">
+                                    <h5 class="modal-title" id="staffModalLabel">Assign Staff</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Booking ID: <span id="modal-staff-booking-id" class="fw-bold"></span></p>
+                                    <label for="assignedStaffId" class="form-label">Select Staff Member</label>
+                                    <select class="form-select" id="assignedStaffId">
+                                        </select>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-info text-white" onclick="assignStaffToBooking()">Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> </div>
+        </div>
+        </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="adminToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+                <i class="bi bi-bell-fill me-2"></i>
+                <strong class="me-auto">New Booking Alert!</strong>
+                <small>just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="admin-toast-body-content">
+                A new booking has been received. Check Booking Management.
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Simple Sidebar Toggle for Admin Panel
+        document.getElementById('sidebarToggle').addEventListener('click', function () {
+            document.getElementById('wrapper').classList.toggle('toggled');
+        });
+        
+        // Admin Login Logic
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (email === 'admin@driveclean.com' && password === 'password123') {
+                localStorage.setItem('isAdminLoggedIn', 'true');
+                document.getElementById('admin-login-section').classList.add('d-none');
+                document.getElementById('admin-content-sections').classList.remove('d-none');
+                renderAdminDashboard();
+                showAdminSection('admin-dashboard');
+            } else {
+                document.getElementById('admin-login-message').textContent = 'Invalid credentials. Use admin@driveclean.com / password123';
+            }
+        });
+
+        // Initial check for logged in admin
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+                document.getElementById('admin-login-section').classList.add('d-none');
+                document.getElementById('admin-content-sections').classList.remove('d-none');
+                renderAdminDashboard();
+                showAdminSection('admin-dashboard');
+            }
+            renderStaffOptions(); // Render staff in the modal on load
+        });
+    </script>
+</body>
+</html>
